@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Basket Débutant</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #ff6b00;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav button:hover {
+            background-color: #555;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .active {
+            display: block;
+        }
+
+        img {
+            max-width: 300px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #ff6b00;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏀 Apprendre le Basket - Débutant</h1>
+</header>
+
+<nav>
+    <button onclick="showSection('shoot')">Shoot</button>
+    <button onclick="showSection('dribble')">Dribble</button>
+    <button onclick="showSection('regles')">Règles</button>
+</nav>
+
+<!-- SECTION SHOOT -->
+<div id="shoot" class="section active">
+    <h2>Le Shoot</h2>
+    <p>
+        Le shoot est l'action de tirer au panier.  
+        Pour bien shooter :
+    </p>
+    <ul>
+        <li>Garde les pieds écartés</li>
+        <li>Plie légèrement les genoux</li>
+        <li>Utilise une main pour tirer, l'autre pour guider</li>
+        <li>Suis ton tir avec le poignet</li>
+    </ul>
+    <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf" alt="joueur qui shoot">
+</div>
+
+<!-- SECTION DRIBBLE -->
+<div id="dribble" class="section">
+    <h2>Le Dribble</h2>
+    <p>
+        Le dribble permet de se déplacer avec le ballon.
+    </p>
+    <ul>
+        <li>Garde la tête levée</li>
+        <li>Utilise le bout des doigts</li>
+        <li>Dribble bas pour plus de contrôle</li>
+        <li>Change de main pour surprendre</li>
+    </ul>
+    <img src="https://images.unsplash.com/photo-1546519638-68e109acd27d" alt="joueur qui dribble">
+</div>
+
+<!-- SECTION REGLES -->
+<div id="regles" class="section">
+    <h2>Les Règles</h2>
+    <p>
+        Quelques règles importantes :
+    </p>
+    <ul>
+        <li>Pas de marcher (marcher = avancer sans dribbler)</li>
+        <li>Pas de double dribble</li>
+        <li>5 fautes = élimination</li>
+        <li>24 secondes pour tirer</li>
+    </ul>
+    <img src="https://images.unsplash.com/photo-1504457047772-27faf1c00561" alt="arbitre basket">
+</div>
+
+<script>
+    function showSection(sectionId) {
+        let sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.classList.remove('active');
+        });
+
+        document.getElementById(sectionId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
